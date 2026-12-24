@@ -1,0 +1,21 @@
+GRAND VISTA HOTEL - BEGIN HERE
+=============================
+1. Extract this ZIP. Open the CBIT_Hotel_Automation folder in VS Code.
+2. Terminal > New Terminal. Run offline (no key needed):
+     python -m unittest discover -s tests -v
+3. Copy configuration and open it:
+     copy .env.example .env
+     notepad .env
+   Paste your private hotel key after HOTEL_API_KEY=, save, close.
+   Never push .env to GitHub. Or skip this and enter your key when prompted.
+4. Start the PRACTICE DAY on the assessment website, then IMMEDIATELY:
+     python hotel_bot.py
+5. Keep the terminal open. Watch for URGENT NOTICE.
+   Type help, notices, rooms, bookings or status and press Enter any time.
+   For unexpected notices, read the instruction and use operator commands.
+6. Check your practice score on the site. Fix issues before final run.
+7. Start final day only when ready. Run the SAME command (no --resume).
+   Only use --resume after an interruption DURING the same day.
+8. README.md contains GitHub instructions and video explanation guidance.
+
+The live API was not contacted when building/testing this project.
