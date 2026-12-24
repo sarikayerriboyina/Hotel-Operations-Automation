@@ -1,5 +1,4 @@
-# Grand Vista Hotel — CBIT automation assessment
-
+# Hotel Operations Automation — CBIT Assessment
 An event-driven Python program for a **pretend** 20-room hotel. It uses the
 documented hotel API, not its own database or a web interface. No external AI
 service or paid dependency is necessary. All normal decisions run automatically;
