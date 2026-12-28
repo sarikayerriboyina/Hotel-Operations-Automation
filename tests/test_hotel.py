@@ -196,7 +196,7 @@ class EngineTests(unittest.TestCase):
         self.api.bookings["B1"]=booking()
         self.api.bookings["B1"].update(room=301,status="checked_in")
         self.api.rooms[301]["occupied_by"]="B1"
-        self.api.events=[event(1,"notice",text="Room 301 is unusable. Move its guest before 10:00.")]
+        self.api.events=[event(1,"notice",text="Room 301 must be closed for maintenance. Move the guest before 10:00.")]
         self.bot.tick()
         self.assertIn(301,self.bot.blocked_rooms)
         self.assertEqual(len(self.bot.notices),1)
@@ -242,7 +242,7 @@ class EngineTests(unittest.TestCase):
             self.api.bookings[bid]=booking(bid,typ)
             self.api.bookings[bid].update(room=rn,status="checked_in")
             self.api.rooms[rn]["occupied_by"]=bid
-        self.api.events=[event(1,"notice",text="A safety inspector is coming. Rooms 205 and 401 must be empty and clean at 17:14 and stay that way for one hour. Guests in those rooms need to be moved.")]
+        self.api.events=[event(1,"notice",text="For a scheduled room inspection, rooms 205 and 401 must be empty and clean at 17:14 for one hour. Move any occupants before the deadline.")]
         self.bot.tick()
         self.assertEqual(set(self.bot.inspection_rooms),{205,401})
         self.assertEqual(self.bot.inspection_rooms[205],{"deadline":1034,"release":1094})
