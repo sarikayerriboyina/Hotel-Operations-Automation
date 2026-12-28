@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 
-BASE = "https://ai-interview.azzurrohotels.com/api/hotel/v1"
+BASE = "http://127.0.0.1:8765/api/hotel/v1"
 
 class APIError(Exception):
     def __init__(self, message, ambiguous=False):

@@ -1,4 +1,4 @@
-"""Run the pretend hotel. Start a practice/final day on the website first."""
+"""Hotel event-processing engine. Use only an authorized, compatible simulation API."""
 import argparse
 import getpass
 import json
@@ -201,7 +201,7 @@ class HotelBot:
                 if added:
                     current=nxt; progress=True; break
             if not progress: break
-        # The practice report repeated exactly eight rows. Try a few bounded
+        # If a report appears capped at eight rows, try a few bounded
         # read-only list options once, only if no continuation was discovered.
         if len(rows)==len(initial) and len(initial)==8 and self.booking_page_mode is None:
             for mode,params in (("limit",{"limit":100}),("page_size",{"page_size":100}),("page",{"page":2}),("offset",{"offset":8})):
@@ -829,13 +829,13 @@ class HotelBot:
                 status=self.api.get("status")
             except APIError as exc:
                 if self.last_status>0 and "HTTP 409" in str(exc):
-                    self.say("Day no longer active (HTTP 409); check assessment result")
+                    self.say("Simulation is not active (HTTP 409); check the simulator")
                     self.stop=True
                     return
                 raise
             self.last_status=now
             if finished(status):
-                self.say("DAY FINISHED — review results on assessment page")
+                self.say("SIMULATION FINISHED — review the simulation results")
                 self.stop=True
                 return
         unknown_waiting=any(norm(self.bookings.get(b,{}).get("room_type")) not in ("single","double","family") for b in self.waiting)
@@ -873,7 +873,7 @@ OPERATOR COMMANDS (type while the program continues running)
   clean 304          | repair 304
   reply MESSAGE_ID "Your reply" room_problem,question
   retryreply MESSAGE_ID (ONLY after verifying uncertain reply did not go through)
-  ack 1              | marks notice 1 reviewed LOCALLY, NOT scored by server
+  ack 1              | marks notice 1 reviewed LOCALLY, does not change server state
   pause / resume     | pause automation but continue reading events
   help / quit
 """
